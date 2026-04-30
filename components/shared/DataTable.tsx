@@ -23,7 +23,7 @@ interface DataTableProps<T> {
   rowClassName?: (row: T) => string
 }
 
-export function DataTable<T extends Record<string, unknown>>({
+export function DataTable<T extends Record<string, any>>({
   columns, data, onRowClick, pageSize = 20, emptyMessage = 'No data found.', className, rowClassName,
 }: DataTableProps<T>) {
   const [sortKey, setSortKey] = useState<string | null>(null)
