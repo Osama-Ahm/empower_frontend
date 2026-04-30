@@ -189,7 +189,7 @@ export function CouponsManagement() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <DataTable<CouponRow>
           columns={columns}
-          data={coupons as unknown as CouponRow[]}
+          data={coupons as CouponRow[]}
           pageSize={20}
           emptyMessage="No coupons found"
         />

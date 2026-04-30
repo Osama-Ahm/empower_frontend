@@ -186,11 +186,11 @@ export function CustomerDetail({ id }: CustomerDetailProps) {
               )}
 
               {activeTab === 'Agents' && (
-                <DataTable columns={agentCols} data={agents as unknown as Record<string, unknown>[]} emptyMessage="No agents for this customer." />
+                <DataTable columns={agentCols} data={agents} emptyMessage="No agents for this customer." />
               )}
 
               {activeTab === 'Calls' && (
-                <DataTable columns={callCols} data={calls as unknown as Record<string, unknown>[]} emptyMessage="No calls found." />
+                <DataTable columns={callCols} data={calls} emptyMessage="No calls found." />
               )}
 
               {activeTab === 'Billing' && (

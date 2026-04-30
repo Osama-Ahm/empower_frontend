@@ -136,7 +136,7 @@ export function AgentsOverview() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <DataTable<AgentRow>
           columns={columns}
-          data={filtered as unknown as AgentRow[]}
+          data={filtered as AgentRow[]}
           pageSize={20}
           emptyMessage="No agents match the current filters"
         />

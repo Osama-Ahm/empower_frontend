@@ -136,12 +136,11 @@ export function CustomersTable() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <DataTable
           columns={columns}
-          data={filtered as unknown as Record<string, unknown>[]}
-          onRowClick={row => router.push(`/admin/customers/${(row as unknown as Customer).id}`)}
+          data={filtered}
+          onRowClick={row => router.push(`/admin/customers/${row.id}`)}
           pageSize={20}
           rowClassName={(row) => {
-            const c = row as unknown as Customer
-            return c.status === 'past_due' ? 'bg-red-50/30' : ''
+            return row.status === 'past_due' ? 'bg-red-50/30' : ''
           }}
         />
       </div>

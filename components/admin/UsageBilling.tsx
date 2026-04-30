@@ -157,7 +157,7 @@ export function UsageBilling() {
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <DataTable<CustomerRow>
             columns={customerColumns}
-            data={topCustomers as unknown as CustomerRow[]}
+            data={topCustomers as CustomerRow[]}
             pageSize={15}
             emptyMessage="No customer data available"
             rowClassName={(row) =>

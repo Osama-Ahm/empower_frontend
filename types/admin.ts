@@ -35,6 +35,7 @@ export interface Customer {
   renewalDate?: string
   paymentMethod?: string
   integrations?: Integration[]
+  [key: string]: any
 }
 
 export interface Agent {
@@ -50,6 +51,7 @@ export interface Agent {
   lastActive: string
   createdAt: string
   language?: string
+  [key: string]: any
 }
 
 export interface Call {
@@ -68,6 +70,7 @@ export interface Call {
   timestamp: string
   costProvider: number
   costBilled: number
+  [key: string]: any
 }
 
 export interface UsageRecord {
@@ -180,6 +183,7 @@ export interface Coupon {
   status: 'active' | 'expired'
   description?: string
   target?: string
+  [key: string]: any
 }
 
 export interface Plan {

@@ -131,7 +131,7 @@ export function CallLogs() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <DataTable<CallRow>
           columns={columns}
-          data={filtered as unknown as CallRow[]}
+          data={filtered as CallRow[]}
           pageSize={20}
           emptyMessage="No calls match the current filters"
         />
