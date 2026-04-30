@@ -1,0 +1,31 @@
+import type { AppUser } from '@/types/app'
+
+export const MOCK_USER: AppUser = {
+  id: 'user-acme-001',
+  name: 'Jordan Clarke',
+  email: 'admin@acmecorp.com',
+  companyName: 'Acme Corp',
+  plan: 'Growth',
+  status: 'active',
+  mrr: 299,
+  minutesThisMonth: 1547,
+  minutesIncluded: 2000,
+  maxConcurrentCalls: 20,
+  maxAgents: 5,
+  maxKnowledgeBases: 10,
+  maxPhoneNumbers: 5,
+  features: {
+    crmIntegration: true,
+    multilingual: true,
+    hitlReview: true,
+    calendarBooking: true,
+    outboundCampaigns: true,
+    whiteLabel: false,
+  },
+  renewalDate: '2026-05-22',
+  nextInvoiceAmount: 299,
+  signupDate: '2024-11-15',
+  industry: 'Real Estate',
+  country: 'US',
+  paymentMethod: 'Visa •••• 4242',
+}

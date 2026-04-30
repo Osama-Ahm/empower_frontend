@@ -1,0 +1,310 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Empower AI 365 Design System */
+  --bg-base: #0A0A0F;
+  --bg-surface: #10131A;
+  --bg-surface-raised: #151924;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(91, 95, 239, 0.4);
+  --accent-primary: #5B5FEF;
+  --accent-secondary: #00D9A5;
+  --accent-warning: #F59E0B;
+  --accent-danger: #EF4444;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --gradient-brand: linear-gradient(135deg, #5B5FEF 0%, #00D9A5 100%);
+  --gradient-brand-subtle: linear-gradient(135deg, rgba(91,95,239,0.15) 0%, rgba(0,217,165,0.15) 100%);
+  --glow-primary: 0 0 40px rgba(91, 95, 239, 0.35);
+  --glow-secondary: 0 0 40px rgba(0, 217, 165, 0.25);
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  /* shadcn compatibility */
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--bg-surface-raised);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-surface);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--accent-primary);
+  --accent-foreground: #ffffff;
+  --destructive: var(--accent-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-subtle);
+  --input: var(--border-subtle);
+  --ring: var(--accent-primary);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  
+  /* shadcn semantic colors - direct values */
+  --color-background: #0A0A0F;
+  --color-foreground: #F4F4F5;
+  --color-card: #10131A;
+  --color-card-foreground: #F4F4F5;
+  --color-popover: #10131A;
+  --color-popover-foreground: #F4F4F5;
+  --color-primary: #5B5FEF;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #151924;
+  --color-secondary-foreground: #F4F4F5;
+  --color-muted: #10131A;
+  --color-muted-foreground: #A1A1AA;
+  --color-accent: #5B5FEF;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #ffffff;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-input: rgba(255, 255, 255, 0.06);
+  --color-ring: #5B5FEF;
+  --radius-sm: 0.225rem;
+  --radius-md: 0.425rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1.025rem;
+
+  /* Custom theme colors - direct values */
+  --color-bg-base: #0A0A0F;
+  --color-bg-surface: #10131A;
+  --color-bg-surface-raised: #151924;
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-accent: rgba(91, 95, 239, 0.4);
+  --color-accent-primary: #5B5FEF;
+  --color-accent-secondary: #00D9A5;
+  --color-accent-warning: #F59E0B;
+  --color-accent-danger: #EF4444;
+  --color-text-primary: #F4F4F5;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-bg-base text-text-primary;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-slow-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes waveform-idle {
+  0%, 100% { d: path("M0,30 Q25,25 50,30 T100,30 T150,30 T200,30 T250,30 T300,30"); }
+  50% { d: path("M0,30 Q25,35 50,30 T100,30 T150,30 T200,30 T250,30 T300,30"); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 14s linear infinite;
+}
+
+.animate-spin-slower {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease infinite;
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(40px, -35px) scale(1.04); }
+  50%  { transform: translate(20px,  45px) scale(0.97); }
+  75%  { transform: translate(-30px, 15px) scale(1.02); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(-40px,  30px) scale(0.96); }
+  50%  { transform: translate( 30px, -25px) scale(1.04); }
+  75%  { transform: translate( 15px,  40px) scale(0.98); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate( 30px, 35px) scale(1.03); }
+  66%  { transform: translate(-25px,-30px) scale(0.97); }
+}
+
+.animate-blob-drift-1 { animation: blob-drift-1 22s ease-in-out infinite; }
+.animate-blob-drift-2 { animation: blob-drift-2 28s ease-in-out infinite; }
+.animate-blob-drift-3 { animation: blob-drift-3 18s ease-in-out infinite; }
+
+/* Dot-grid drift — used on FeaturesGrid */
+@keyframes dot-grid-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 36px 36px; }
+}
+.animate-dot-grid {
+  animation: dot-grid-drift 12s linear infinite;
+}
+
+/* Diagonal-line scroll — used on PricingSection */
+@keyframes diag-line-scroll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 56px 56px; }
+}
+.animate-diag-lines {
+  animation: diag-line-scroll 18s linear infinite;
+}
+
+/* Horizontal scanlines — used on TestimonialsSection */
+@keyframes scanlines-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+.animate-scanlines {
+  animation: scanlines-drift 6s linear infinite;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card utility */
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-card);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-track {
+  height: 4px;
+  background: var(--bg-surface);
+  border-radius: 9999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  margin-top: -7px;
+  box-shadow: var(--glow-primary);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: var(--bg-surface);
+  border-radius: 9999px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  border: none;
+  box-shadow: var(--glow-primary);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .animate-spin-slower,
+  .animate-pulse-ring,
+  .animate-shimmer,
+  .animate-marquee,
+  .animate-float,
+  .animate-blob-drift-1,
+  .animate-blob-drift-2,
+  .animate-blob-drift-3,
+  .animate-dot-grid,
+  .animate-diag-lines,
+  .animate-scanlines {
+    animation: none;
+  }
+}
