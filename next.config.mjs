@@ -3,13 +3,27 @@
 // DO NOT MODIFY THIS FILE DIRECTLY.
 // EDIT THE USER CONFIG IN ./next.user-config.mjs INSTEAD.
 
-import userConfigImport from './next.user-config.mjs'
 import { fileURLToPath } from 'url'
 import path from 'path'
+import fs from 'fs'
 
 const __v0_turbopack_root = undefined ?? path.dirname(fileURLToPath(import.meta.url))
 
 export default async function v0NextConfig(phase, { defaultConfig }) {
+  // Try to import user config, fallback to empty config if file doesn't exist
+  let userConfigImport = {}
+  const userConfigPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'next.user-config.mjs')
+  
+  if (fs.existsSync(userConfigPath)) {
+    try {
+      const imported = await import('./next.user-config.mjs')
+      userConfigImport = imported.default || imported
+    } catch (e) {
+      console.warn('Failed to load next.user-config.mjs:', e.message)
+      userConfigImport = {}
+    }
+  }
+  
   const userConfig = typeof userConfigImport === 'function'
     ? await userConfigImport(phase, { defaultConfig })
     : userConfigImport
