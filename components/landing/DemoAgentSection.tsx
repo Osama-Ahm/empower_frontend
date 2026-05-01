@@ -2,186 +2,232 @@
 
 import { useState } from 'react'
 
-const useCaseOptions = [
-  'Receptionist',
-  'Appointment Setter',
-  'Lead Qualification',
-  'Customer Service',
-  'Outbound Sales',
-  'Survey & Feedback',
-]
-
-function GlowOrb({ pulsing }: { pulsing: boolean }) {
+function WaveformBars({ active, speaking }: { active: boolean; speaking: boolean }) {
+  const bars = Array.from({ length: 5 });
   return (
-    <div style={{ position: 'relative', width: 220, height: 220, margin: '0 auto', animation: 'float 4s ease-in-out infinite' }}>
-      {pulsing && [1, 2].map(i => (
+    <div style={{ display: 'flex', gap: 6, alignItems: 'flex-end', height: 60, justifyContent: 'center' }}>
+      {bars.map((_, i) => (
+        <div key={i} style={{
+          width: 6, height: active ? (speaking ? 40 : 20 + Math.random() * 20) : 8,
+          borderRadius: 3,
+          background: active
+            ? `linear-gradient(to top, #06B6D4, ${speaking ? '#EC4899' : '#06B6D4'})`
+            : '#444',
+          animation: active ? `waveform 0.4s ease-in-out ${i * 0.08}s infinite` : 'none',
+          transition: 'all 0.2s',
+        }} />
+      ))}
+    </div>
+  );
+}
+
+function InteractiveOrb({ active, speaking }: { active: boolean; speaking: boolean }) {
+  return (
+    <div style={{ position: 'relative', width: 240, height: 240, margin: '0 auto' }}>
+      {active && [1, 2, 3].map(i => (
         <div key={i} style={{
           position: 'absolute', inset: 0, borderRadius: '50%',
-          border: '1px solid rgba(45,212,191,0.25)',
-          animation: `orbRing 2s ease-out ${i * 0.7}s infinite`,
+          border: '2px solid',
+          borderColor: speaking ? 'rgba(236,72,153,0.4)' : 'rgba(6,182,212,0.4)',
+          animation: `orbRing ${2 - i * 0.3}s ease-out infinite`,
         }} />
       ))}
       <div style={{
         width: '100%', height: '100%', borderRadius: '50%',
-        background: 'radial-gradient(circle at 38% 38%, rgba(45,212,191,0.28) 0%, rgba(45,212,191,0.1) 35%, rgba(167,139,250,0.06) 65%, transparent 100%)',
-        border: '1px solid rgba(45,212,191,0.18)',
-        boxShadow: pulsing
-          ? '0 0 70px rgba(45,212,191,0.2), 0 0 30px rgba(167,139,250,0.1), inset 0 0 40px rgba(45,212,191,0.06)'
-          : '0 0 40px rgba(45,212,191,0.1), inset 0 0 20px rgba(45,212,191,0.03)',
-        animation: pulsing ? 'orbPulse 2.2s ease-in-out infinite' : 'none',
-        transition: 'box-shadow 0.6s',
+        background: speaking
+          ? 'radial-gradient(circle at 35% 35%, rgba(236,72,153,0.3) 0%, rgba(236,72,153,0.1) 40%, rgba(6,182,212,0.05) 70%, transparent 100%)'
+          : 'radial-gradient(circle at 35% 35%, rgba(6,182,212,0.3) 0%, rgba(6,182,212,0.1) 40%, rgba(168,85,247,0.08) 70%, transparent 100%)',
+        border: '2px solid',
+        borderColor: speaking ? 'rgba(236,72,153,0.5)' : 'rgba(6,182,212,0.5)',
+        boxShadow: speaking
+          ? '0 0 80px rgba(236,72,153,0.3), 0 0 40px rgba(236,72,153,0.15), inset 0 0 50px rgba(236,72,153,0.1)'
+          : '0 0 80px rgba(6,182,212,0.25), 0 0 40px rgba(168,85,247,0.1), inset 0 0 40px rgba(6,182,212,0.08)',
+        transition: 'all 0.4s',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
+        animation: active ? 'orbPulse 2s ease-in-out infinite' : 'none',
       }}>
         <div style={{
-          width: '55%', height: '55%', borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(45,212,191,0.22) 0%, rgba(167,139,250,0.08) 60%, transparent 100%)',
-        }} />
+          width: '65%', height: '65%', borderRadius: '50%',
+          background: speaking
+            ? 'radial-gradient(circle, rgba(236,72,153,0.4) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(6,182,212,0.3) 0%, transparent 70%)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          {active && (
+            <div style={{ fontSize: 32 }}>
+              {speaking ? '🎤' : '👂'}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
 }
 
-const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '13px 0', fontSize: 15,
-  background: 'transparent', border: 'none',
-  borderBottom: '1px solid var(--borderl)',
-  color: 'var(--text)', outline: 'none',
-  fontFamily: 'var(--fb)',
-  transition: 'border-color 0.2s',
-}
-
-const labelStyle: React.CSSProperties = {
-  fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
-  textTransform: 'uppercase', color: 'var(--text3)',
-  display: 'block', marginBottom: 0,
-}
-
 export function DemoAgentSection() {
-  const [useCase, setUseCase] = useState('')
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [calling, setCalling] = useState(false)
+  const [active, setActive] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+  const [transcript, setTranscript] = useState('')
+  const [agentMessage, setAgentMessage] = useState('')
+  const [listening, setListening] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!useCase || !name || !phone) return
-    setCalling(true)
-    setTimeout(() => { setCalling(false); setSubmitted(true) }, 2200)
+  const handleStartDemo = async () => {
+    setActive(true)
+    setListening(true)
+    setTranscript('')
+    setAgentMessage('Hi there! How can I help you today?')
+    
+    // Simulate listening
+    setTimeout(() => setListening(false), 2000)
+    
+    // Simulate agent response
+    setTimeout(() => {
+      setSpeaking(true)
+      setTimeout(() => setSpeaking(false), 3000)
+    }, 3000)
+  }
+
+  const handleReset = () => {
+    setActive(false)
+    setSpeaking(false)
+    setTranscript('')
+    setAgentMessage('')
+    setListening(false)
   }
 
   return (
-    <section id="demo" style={{ padding: '100px 0', background: 'var(--bg2)' }}>
-      <div className="lp-inner">
+    <section style={{ padding: '100px 0', background: 'linear-gradient(135deg, rgba(6,182,212,0.1) 0%, rgba(236,72,153,0.05) 100%)', position: 'relative', overflow: 'hidden' }}>
+      {/* Vignette gradient overlay */}
+      <div style={{
+        position: 'absolute', inset: 0,
+        background: 'linear-gradient(180deg, #080808 0%, transparent 35%, #050505 100%), radial-gradient(ellipse at center, rgba(6,182,212,0.08) 0%, rgba(6,182,212,0.04) 20%, transparent 80%)',
+        pointerEvents: 'none',
+      }} />
+      {/* Gradient blobs */}
+      <div style={{
+        position: 'absolute', top: '-100px', right: '-100px', width: 400, height: 400,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 70%)',
+        filter: 'blur(40px)', pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', bottom: '-80px', left: '-80px', width: 350, height: 350,
+        borderRadius: '50%', background: 'radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%)',
+        filter: 'blur(40px)', pointerEvents: 'none',
+      }} />
+
+      <div className="lp-inner" style={{ position: 'relative', zIndex: 1 }}>
         <div style={{ textAlign: 'center', marginBottom: 64 }}>
-          <p className="lp-label reveal">Live Demo</p>
-          <h2 className="lp-title reveal reveal-d1">Try our AI agent live</h2>
+          <p className="lp-label reveal" style={{ background: 'linear-gradient(135deg, #06B6D4, #EC4899)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            Live Demo
+          </p>
+          <h2 className="lp-title reveal reveal-d1">Try our AI agent instantly</h2>
           <p className="lp-sub reveal reveal-d2" style={{ margin: '0 auto' }}>
-            Enter your details and receive a real call from our AI agent — experience it firsthand.
+            Click below and start talking to our AI agent directly. Experience real-time voice conversation.
           </p>
         </div>
 
         <div className="reveal reveal-d3" style={{
-          maxWidth: 900, margin: '0 auto',
-          display: 'grid', gridTemplateColumns: '1fr 1fr',
-          background: 'var(--surface)', border: '1px solid var(--border)',
-          borderRadius: 24, overflow: 'hidden',
+          maxWidth: 700, margin: '0 auto',
+          background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)',
+          border: '1px solid rgba(6,182,212,0.2)',
+          borderRadius: 32, padding: '60px 48px',
+          backdropFilter: 'blur(10px)',
+          textAlign: 'center',
         }}>
-          <div style={{
-            padding: '56px 48px', display: 'flex', flexDirection: 'column',
-            alignItems: 'center', justifyContent: 'center', gap: 40,
-            borderRight: '1px solid var(--border)',
-            background: 'var(--bg)',
-          }}>
-            <GlowOrb pulsing={calling || submitted} />
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-              {useCaseOptions.map(u => (
-                <button key={u} onClick={() => setUseCase(u)} style={{
-                  padding: '7px 16px', borderRadius: 100, fontSize: 13, fontWeight: 500,
-                  cursor: 'pointer', transition: 'all 0.18s', fontFamily: 'var(--fb)',
-                  background: useCase === u ? 'white' : 'transparent',
-                  color: useCase === u ? 'black' : 'var(--text2)',
-                  border: useCase === u ? '1px solid white' : '1px solid var(--borderl)',
-                }}>{u}</button>
-              ))}
-            </div>
-          </div>
+          <InteractiveOrb active={active} speaking={speaking || listening} />
 
-          <div style={{ padding: '56px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            {submitted ? (
-              <div style={{ textAlign: 'center' }}>
-                <div style={{
-                  width: 56, height: 56, borderRadius: '50%',
-                  border: '1px solid var(--borderl)', margin: '0 auto 20px',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-                    <path d="M4 11L9 16L18 6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <h3 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Calling you now</h3>
-                <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.65 }}>
-                  Our AI agent is dialing <strong style={{ color: 'var(--text)' }}>{phone}</strong>.<br />
-                  Pick up to experience the demo.
-                </p>
-                <button className="lp-btn-ghost" style={{ marginTop: 28, fontSize: 13 }}
-                  onClick={() => { setSubmitted(false); setCalling(false); setName(''); setPhone(''); setUseCase('') }}>
-                  Try again
-                </button>
+          {active && (
+            <div style={{ marginTop: 48, minHeight: 80 }}>
+              <WaveformBars active={active} speaking={speaking} />
+              <div style={{ marginTop: 32 }}>
+                {agentMessage && (
+                  <p style={{
+                    fontSize: 15, color: 'var(--text)', lineHeight: 1.6, marginBottom: 16,
+                    padding: '16px 20px', borderRadius: 12,
+                    background: 'rgba(6,182,212,0.1)', borderLeft: '3px solid #06B6D4',
+                  }}>
+                    <strong style={{ color: '#06B6D4' }}>Agent:</strong> {agentMessage}
+                  </p>
+                )}
+                {transcript && (
+                  <p style={{
+                    fontSize: 14, color: 'var(--text2)', lineHeight: 1.6, marginBottom: 16,
+                    fontStyle: 'italic',
+                  }}>
+                    You: {transcript}
+                  </p>
+                )}
+                {listening && (
+                  <p style={{ fontSize: 13, color: '#06B6D4', animation: 'pulse 1.5s ease-in-out infinite' }}>
+                    Listening...
+                  </p>
+                )}
               </div>
+            </div>
+          )}
+
+          <div style={{ marginTop: active ? 40 : 24 }}>
+            {!active ? (
+              <button onClick={handleStartDemo} style={{
+                padding: '16px 48px', fontSize: 15, fontWeight: 600,
+                borderRadius: 100, border: 'none', cursor: 'pointer',
+                background: 'linear-gradient(135deg, #06B6D4, #0891B2)',
+                color: 'white', transition: 'all 0.3s',
+                boxShadow: '0 0 30px rgba(6,182,212,0.4), 0 0 60px rgba(236,72,153,0.2)',
+                fontFamily: 'var(--fb)',
+                transform: 'translateY(0)',
+              }}
+              onMouseEnter={e => {
+                (e.target as HTMLButtonElement).style.transform = 'translateY(-2px)';
+                (e.target as HTMLButtonElement).style.boxShadow = '0 0 40px rgba(6,182,212,0.6), 0 0 80px rgba(236,72,153,0.3)';
+              }}
+              onMouseLeave={e => {
+                (e.target as HTMLButtonElement).style.transform = 'translateY(0)';
+                (e.target as HTMLButtonElement).style.boxShadow = '0 0 30px rgba(6,182,212,0.4), 0 0 60px rgba(236,72,153,0.2)';
+              }}>
+                Start Speaking
+              </button>
             ) : (
-              <form onSubmit={handleSubmit}>
-                <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.65, marginBottom: 36 }}>
-                  Receive a live call from our AI agent and discover how it handles real conversations.
-                </p>
-
-                <div style={{ marginBottom: 28 }}>
-                  <label style={labelStyle}>Use Case</label>
-                  <select value={useCase} onChange={e => setUseCase(e.target.value)}
-                    style={{ ...inputStyle, cursor: 'pointer', appearance: 'none' }}
-                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
-                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
-                  >
-                    <option value="" disabled style={{ background: '#111' }}>Select your use case</option>
-                    {useCaseOptions.map(u => <option key={u} value={u} style={{ background: '#111' }}>{u}</option>)}
-                  </select>
-                </div>
-
-                <div style={{ marginBottom: 28 }}>
-                  <label style={labelStyle}>Name</label>
-                  <input type="text" placeholder="Your name" value={name}
-                    onChange={e => setName(e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
-                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
-                  />
-                </div>
-
-                <div style={{ marginBottom: 40 }}>
-                  <label style={labelStyle}>Phone Number</label>
-                  <input type="tel" placeholder="+1 555 123 4567" value={phone}
-                    onChange={e => setPhone(e.target.value)}
-                    style={inputStyle}
-                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
-                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
-                  />
-                </div>
-
-                <button type="submit" className="lp-btn-primary" style={{
-                  padding: '14px 32px', fontSize: 14,
-                  opacity: (!useCase || !name || !phone) ? 0.45 : 1,
-                  cursor: (!useCase || !name || !phone) ? 'not-allowed' : 'pointer',
-                }}>
-                  {calling ? 'Connecting…' : 'Get a call'}
-                </button>
-                <div style={{ marginTop: 14, fontSize: 12, color: 'var(--text3)' }}>
-                  This call uses our AI voice technology. Standard call rates may apply.
-                </div>
-              </form>
+              <button onClick={handleReset} style={{
+                padding: '14px 40px', fontSize: 14, fontWeight: 500,
+                borderRadius: 100, border: '2px solid rgba(236,72,153,0.5)', cursor: 'pointer',
+                background: 'transparent', color: 'var(--text2)', transition: 'all 0.3s',
+                fontFamily: 'var(--fb)',
+              }}
+              onMouseEnter={e => {
+                (e.target as HTMLButtonElement).style.borderColor = '#EC4899';
+                (e.target as HTMLButtonElement).style.color = '#EC4899';
+              }}
+              onMouseLeave={e => {
+                (e.target as HTMLButtonElement).style.borderColor = 'rgba(236,72,153,0.5)';
+                (e.target as HTMLButtonElement).style.color = 'var(--text2)';
+              }}>
+                Reset
+              </button>
             )}
           </div>
+
         </div>
       </div>
+
+      <style>{`
+        @keyframes waveform {
+          0%, 100% { height: 8px; opacity: 0.6; }
+          50% { height: 40px; opacity: 1; }
+        }
+        @keyframes orbRing {
+          0% { transform: scale(1); opacity: 1; }
+          100% { transform: scale(1.8); opacity: 0; }
+        }
+        @keyframes orbPulse {
+          0%, 100% { filter: brightness(1); }
+          50% { filter: brightness(1.2); }
+        }
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.6; }
+        }
+      `}</style>
     </section>
   )
 }

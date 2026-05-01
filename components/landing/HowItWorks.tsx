@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 const steps = [
   {
@@ -36,17 +36,6 @@ const steps = [
 ]
 
 export function HowItWorks() {
-  const lineRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const line = lineRef.current
-    if (!line) return
-    const lineObs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { line.classList.add('visible'); lineObs.disconnect() }
-    }, { threshold: 0.3 })
-    lineObs.observe(line)
-    return () => lineObs.disconnect()
-  }, [])
 
   useEffect(() => {
     const obs = new IntersectionObserver(entries => {
@@ -70,11 +59,6 @@ export function HowItWorks() {
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, position: 'relative' }}>
-          <div ref={lineRef} className="lp-line-grow" style={{
-            position: 'absolute', top: 32, left: '16.5%', right: '16.5%',
-            height: 1, background: 'linear-gradient(to right, transparent, var(--lp-accent) 20%, var(--lp-accent) 80%, transparent)',
-            pointerEvents: 'none', opacity: 0.4,
-          }} />
 
           {steps.map((s, i) => (
             <div key={i} className={`reveal reveal-d${i + 1}`} style={{ padding: '0 32px 0 0' }}>

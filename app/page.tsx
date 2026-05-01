@@ -12,6 +12,7 @@ import { SecuritySection } from '@/components/landing/SecuritySection'
 import { FinalCTASection } from '@/components/landing/FinalCTASection'
 import { RevealObserver } from '@/components/landing/RevealObserver'
 import { IntegrationsShowcase } from '@/components/landing/IntegrationsShowcase'
+import { FAQSection } from '@/components/landing/FAQSection'
 
 export default function Home() {
   return (
@@ -24,12 +25,13 @@ export default function Home() {
         <DemoAgentSection />
         <FeaturesGrid />
         <HowItWorks />
-        <UseCasesSection />
         <PricingSection />
+        <UseCasesSection />
+        <SecuritySection />
         <TrustBar />
         <TestimonialsSection />
-        <SecuritySection />
         <FinalCTASection />
+        <FAQSection />
       </main>
       <Footer />
     </>
