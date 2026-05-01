@@ -1,112 +1,111 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { SectionWrapper } from '@/components/shared/SectionWrapper'
-import { GradientText } from '@/components/shared/GradientText'
-import { HOW_IT_WORKS_STEPS } from '@/lib/constants'
+import { useEffect, useRef } from 'react'
 
-function AnimatedConnector() {
-  return (
-    <div className="hidden lg:flex items-center justify-center flex-1 relative">
-      <div className="w-full h-[2px] bg-border-subtle relative overflow-hidden">
-        <motion.div
-          className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] shadow-[0_0_20px_rgba(91,95,239,0.6)]"
-          animate={{
-            x: ['0%', '100%'],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          style={{ left: -8 }}
-        />
-      </div>
-    </div>
-  )
-}
+const steps = [
+  {
+    num: '01',
+    title: 'Sign Up & Configure',
+    items: [
+      'Create your account in under 2 minutes',
+      'Upload your knowledge base — FAQs, scripts, pricing',
+      'Choose voice, language, and AI model',
+      'Connect your CRM and calendar',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Deploy Your Agent',
+    items: [
+      'Assign or port a phone number',
+      'Test your agent live via the web widget',
+      'Enable SMS, Slack, and webhook integrations',
+      'Launch outbound campaigns (optional)',
+    ],
+  },
+  {
+    num: '03',
+    title: 'Scale & Manage',
+    items: [
+      'Monitor calls, usage, and costs in real time',
+      'Review flagged conversations and edge cases',
+      'Manage multiple accounts from one dashboard',
+      'Agent performance improves with every call',
+    ],
+  },
+]
 
 export function HowItWorks() {
+  const lineRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const line = lineRef.current
+    if (!line) return
+    const lineObs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { line.classList.add('visible'); lineObs.disconnect() }
+    }, { threshold: 0.3 })
+    lineObs.observe(line)
+    return () => lineObs.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) }
+      })
+    }, { threshold: 0.08 })
+    document.querySelectorAll('.reveal:not([data-obs])').forEach(el => {
+      el.setAttribute('data-obs', '1'); obs.observe(el)
+    })
+    return () => obs.disconnect()
+  }, [])
+
   return (
-    <SectionWrapper className="py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
-          className="text-center mb-16"
-        >
-          <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}>
-            <GradientText className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block">
-              The Process
-            </GradientText>
-          </motion.div>
-          <motion.h2
-            variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
-            className="text-[clamp(2rem,4vw,3rem)] font-extrabold text-text-primary"
-          >
-            Up and Running in Days, Not Months
-          </motion.h2>
-        </motion.div>
+    <section id="how-it-works" className="lp-section" style={{ background: 'var(--bg2)' }}>
+      <div className="lp-inner">
+        <div style={{ marginBottom: 64 }}>
+          <p className="lp-label reveal">Getting Started</p>
+          <h2 className="lp-title reveal reveal-d1">Live in as little as 24 hours</h2>
+          <p className="lp-sub reveal reveal-d2">We handle the technical setup. You focus on your business.</p>
+        </div>
 
-        {/* Steps */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-start gap-8 lg:gap-0">
-          {HOW_IT_WORKS_STEPS.map((step, index) => (
-            <div key={step.number} className="contents">
-              <motion.div
-                className="flex-1 text-center lg:text-left"
-                initial={{ opacity: 0, y: 50, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.18, ease: [0.21, 0.47, 0.32, 0.98] }}
-              >
-                {/* Step Number */}
-                <GradientText className="text-6xl font-black opacity-60 mb-4 block">
-                  {step.number}
-                </GradientText>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, position: 'relative' }}>
+          <div ref={lineRef} className="lp-line-grow" style={{
+            position: 'absolute', top: 32, left: '16.5%', right: '16.5%',
+            height: 1, background: 'linear-gradient(to right, transparent, var(--lp-accent) 20%, var(--lp-accent) 80%, transparent)',
+            pointerEvents: 'none', opacity: 0.4,
+          }} />
 
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-full bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] flex items-center justify-center mb-4 mx-auto lg:mx-0">
-                  <step.icon size={24} className="text-white" />
-                </div>
+          {steps.map((s, i) => (
+            <div key={i} className={`reveal reveal-d${i + 1}`} style={{ padding: '0 32px 0 0' }}>
+              <div style={{
+                width: 52, height: 52, borderRadius: '50%',
+                border: '1px solid rgba(45,212,191,0.3)', background: 'rgba(45,212,191,0.05)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 13,
+                color: 'var(--lp-accent)', marginBottom: 28, position: 'relative', zIndex: 1,
+              }}>{s.num}</div>
 
-                {/* Title */}
-                <h3 className="font-extrabold text-[22px] text-text-primary mb-2">
-                  {step.title}
-                </h3>
+              <h3 style={{
+                fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700,
+                marginBottom: 20, letterSpacing: '-0.02em',
+              }}>{s.title}</h3>
 
-                {/* Description */}
-                <p className="text-[15px] text-text-secondary leading-relaxed max-w-[240px] mx-auto lg:mx-0">
-                  {step.description}
-                </p>
-
-                {/* Mobile connector line */}
-                {index < HOW_IT_WORKS_STEPS.length - 1 && (
-                  <div className="lg:hidden w-px h-12 bg-border-subtle mx-auto mt-6 relative overflow-hidden">
-                    <motion.div
-                      className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] shadow-[0_0_20px_rgba(91,95,239,0.6)]"
-                      animate={{
-                        y: ['0%', '100%'],
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }}
-                      style={{ top: -6 }}
-                    />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {s.items.map((item, j) => (
+                  <div key={j} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                    <div style={{
+                      width: 5, height: 5, borderRadius: '50%',
+                      background: 'var(--text3)', marginTop: 8, flexShrink: 0,
+                    }} />
+                    <span style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.6 }}>{item}</span>
                   </div>
-                )}
-              </motion.div>
-
-              {/* Desktop Connector */}
-              {index < HOW_IT_WORKS_STEPS.length - 1 && <AnimatedConnector />}
+                ))}
+              </div>
             </div>
           ))}
         </div>
       </div>
-    </SectionWrapper>
+    </section>
   )
 }

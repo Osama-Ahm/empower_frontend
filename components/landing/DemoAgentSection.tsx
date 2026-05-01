@@ -1,243 +1,187 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Mic, PhoneOff } from 'lucide-react'
-import { WaveformVisualizer } from '@/components/shared/WaveformVisualizer'
-import { GradientText } from '@/components/shared/GradientText'
-import { SectionWrapper } from '@/components/shared/SectionWrapper'
-import { DEMO_TRANSCRIPT } from '@/lib/constants'
+import { useState } from 'react'
 
-function TypewriterText({ text, onComplete }: { text: string; onComplete?: () => void }) {
-  const [displayText, setDisplayText] = useState('')
-  const indexRef = useRef(0)
+const useCaseOptions = [
+  'Receptionist',
+  'Appointment Setter',
+  'Lead Qualification',
+  'Customer Service',
+  'Outbound Sales',
+  'Survey & Feedback',
+]
 
-  useEffect(() => {
-    indexRef.current = 0
-    setDisplayText('')
-    
-    const interval = setInterval(() => {
-      if (indexRef.current < text.length) {
-        setDisplayText(text.slice(0, indexRef.current + 1))
-        indexRef.current++
-      } else {
-        clearInterval(interval)
-        onComplete?.()
-      }
-    }, 30)
+function GlowOrb({ pulsing }: { pulsing: boolean }) {
+  return (
+    <div style={{ position: 'relative', width: 220, height: 220, margin: '0 auto', animation: 'float 4s ease-in-out infinite' }}>
+      {pulsing && [1, 2].map(i => (
+        <div key={i} style={{
+          position: 'absolute', inset: 0, borderRadius: '50%',
+          border: '1px solid rgba(45,212,191,0.25)',
+          animation: `orbRing 2s ease-out ${i * 0.7}s infinite`,
+        }} />
+      ))}
+      <div style={{
+        width: '100%', height: '100%', borderRadius: '50%',
+        background: 'radial-gradient(circle at 38% 38%, rgba(45,212,191,0.28) 0%, rgba(45,212,191,0.1) 35%, rgba(167,139,250,0.06) 65%, transparent 100%)',
+        border: '1px solid rgba(45,212,191,0.18)',
+        boxShadow: pulsing
+          ? '0 0 70px rgba(45,212,191,0.2), 0 0 30px rgba(167,139,250,0.1), inset 0 0 40px rgba(45,212,191,0.06)'
+          : '0 0 40px rgba(45,212,191,0.1), inset 0 0 20px rgba(45,212,191,0.03)',
+        animation: pulsing ? 'orbPulse 2.2s ease-in-out infinite' : 'none',
+        transition: 'box-shadow 0.6s',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+      }}>
+        <div style={{
+          width: '55%', height: '55%', borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(45,212,191,0.22) 0%, rgba(167,139,250,0.08) 60%, transparent 100%)',
+        }} />
+      </div>
+    </div>
+  )
+}
 
-    return () => clearInterval(interval)
-  }, [text, onComplete])
+const inputStyle: React.CSSProperties = {
+  width: '100%', padding: '13px 0', fontSize: 15,
+  background: 'transparent', border: 'none',
+  borderBottom: '1px solid var(--borderl)',
+  color: 'var(--text)', outline: 'none',
+  fontFamily: 'var(--fb)',
+  transition: 'border-color 0.2s',
+}
 
-  return <span>{displayText}</span>
+const labelStyle: React.CSSProperties = {
+  fontSize: 11, fontWeight: 600, letterSpacing: '0.1em',
+  textTransform: 'uppercase', color: 'var(--text3)',
+  display: 'block', marginBottom: 0,
 }
 
 export function DemoAgentSection() {
-  const [isActive, setIsActive] = useState(false)
-  const [currentLine, setCurrentLine] = useState(0)
-  const [transcript, setTranscript] = useState<typeof DEMO_TRANSCRIPT>([])
-  const [isTyping, setIsTyping] = useState(false)
-  const transcriptRef = useRef<HTMLDivElement>(null)
+  const [useCase, setUseCase] = useState('')
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+  const [calling, setCalling] = useState(false)
 
-  useEffect(() => {
-    if (!isActive) {
-      setTranscript([])
-      setCurrentLine(0)
-      return
-    }
-
-    if (currentLine < DEMO_TRANSCRIPT.length && !isTyping) {
-      setIsTyping(true)
-      setTranscript(prev => [...prev, DEMO_TRANSCRIPT[currentLine]])
-    }
-  }, [isActive, currentLine, isTyping])
-
-  useEffect(() => {
-    if (transcriptRef.current) {
-      transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight
-    }
-  }, [transcript])
-
-  const handleLineComplete = () => {
-    setIsTyping(false)
-    setTimeout(() => {
-      if (currentLine < DEMO_TRANSCRIPT.length - 1) {
-        setCurrentLine(prev => prev + 1)
-      }
-    }, 800)
-  }
-
-  const handleToggle = () => {
-    // TODO: Connect to Retell WebRTC SDK for real voice interaction
-    if (isActive) {
-      setIsActive(false)
-    } else {
-      setIsActive(true)
-    }
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!useCase || !name || !phone) return
+    setCalling(true)
+    setTimeout(() => { setCalling(false); setSubmitted(true) }, 2200)
   }
 
   return (
-    <SectionWrapper id="demo" className="py-24 px-6">
-      <div className="max-w-2xl mx-auto text-center">
-        {/* Section Label */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-accent bg-[rgba(91,95,239,0.08)] mb-6"
-        >
-          <span className="text-xs tracking-[0.05em] text-text-secondary">
-            Try It Live
-          </span>
-        </motion.div>
+    <section id="demo" style={{ padding: '100px 0', background: 'var(--bg2)' }}>
+      <div className="lp-inner">
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
+          <p className="lp-label reveal">Live Demo</p>
+          <h2 className="lp-title reveal reveal-d1">Try our AI agent live</h2>
+          <p className="lp-sub reveal reveal-d2" style={{ margin: '0 auto' }}>
+            Enter your details and receive a real call from our AI agent — experience it firsthand.
+          </p>
+        </div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-[2.5rem] font-extrabold text-text-primary mb-4"
-        >
-          Talk to Our AI Agent
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-text-secondary mb-10"
-        >
-          No account needed. Experience real latency, real voice quality, real conversation.
-        </motion.p>
-
-        {/* Demo Widget */}
-        <motion.div
-          initial={{ opacity: 0, y: 50, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, delay: 0.15, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="glass-card p-8 md:p-10 shadow-[0_0_40px_rgba(91,95,239,0.35)]"
-        >
-          {/* Status Bar */}
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-secondary animate-pulse" />
-              <span className="text-sm font-medium text-accent-secondary">Live</span>
-            </div>
-            <div className="flex items-center gap-2">
-              {['< 800ms', 'ElevenLabs Voice', 'Retell AI'].map((pill) => (
-                <span
-                  key={pill}
-                  className="text-[11px] px-2 py-0.5 rounded-full border border-border-subtle text-text-secondary"
-                >
-                  {pill}
-                </span>
+        <div className="reveal reveal-d3" style={{
+          maxWidth: 900, margin: '0 auto',
+          display: 'grid', gridTemplateColumns: '1fr 1fr',
+          background: 'var(--surface)', border: '1px solid var(--border)',
+          borderRadius: 24, overflow: 'hidden',
+        }}>
+          <div style={{
+            padding: '56px 48px', display: 'flex', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center', gap: 40,
+            borderRight: '1px solid var(--border)',
+            background: 'var(--bg)',
+          }}>
+            <GlowOrb pulsing={calling || submitted} />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+              {useCaseOptions.map(u => (
+                <button key={u} onClick={() => setUseCase(u)} style={{
+                  padding: '7px 16px', borderRadius: 100, fontSize: 13, fontWeight: 500,
+                  cursor: 'pointer', transition: 'all 0.18s', fontFamily: 'var(--fb)',
+                  background: useCase === u ? 'white' : 'transparent',
+                  color: useCase === u ? 'black' : 'var(--text2)',
+                  border: useCase === u ? '1px solid white' : '1px solid var(--borderl)',
+                }}>{u}</button>
               ))}
             </div>
           </div>
 
-          {/* Waveform */}
-          <div className="mb-8">
-            <WaveformVisualizer isActive={isActive} color="#5B5FEF" />
-          </div>
-
-          {/* Call Button */}
-          <div className="flex flex-col items-center mb-6">
-            <motion.button
-              onClick={handleToggle}
-              className={`w-20 h-20 rounded-full flex items-center justify-center transition-all duration-200 ${
-                isActive 
-                  ? 'bg-gradient-to-br from-red-500 to-red-600 animate-pulse' 
-                  : 'bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] shadow-[0_0_40px_rgba(91,95,239,0.35)]'
-              }`}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label={isActive ? 'End demo call' : 'Start voice demo'}
-              aria-pressed={isActive}
-            >
-              {isActive ? (
-                <PhoneOff size={28} className="text-white" />
-              ) : (
-                <Mic size={28} className="text-white" />
-              )}
-            </motion.button>
-            <p className="text-sm text-text-muted mt-3">
-              {isActive ? 'Click to end demo' : 'Click to start demo'}
-            </p>
-          </div>
-
-          {/* Transcript Panel */}
-          <AnimatePresence>
-            {isActive && transcript.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <div
-                  ref={transcriptRef}
-                  className="max-h-40 overflow-y-auto bg-bg-base/50 rounded-lg p-4 text-left space-y-3"
-                >
-                  {transcript.map((line, i) => (
-                    <div key={i} className="text-sm">
-                      <span
-                        className={`font-semibold ${
-                          line.speaker === 'Agent' ? 'text-accent-primary' : 'text-text-primary'
-                        }`}
-                      >
-                        {line.speaker}:
-                      </span>{' '}
-                      <span className="text-text-secondary">
-                        {i === transcript.length - 1 ? (
-                          <TypewriterText text={line.text} onComplete={handleLineComplete} />
-                        ) : (
-                          line.text
-                        )}
-                      </span>
-                    </div>
-                  ))}
+          <div style={{ padding: '56px 48px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            {submitted ? (
+              <div style={{ textAlign: 'center' }}>
+                <div style={{
+                  width: 56, height: 56, borderRadius: '50%',
+                  border: '1px solid var(--borderl)', margin: '0 auto 20px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                    <path d="M4 11L9 16L18 6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
                 </div>
-              </motion.div>
+                <h3 style={{ fontFamily: 'var(--fh)', fontSize: 20, fontWeight: 700, marginBottom: 12 }}>Calling you now</h3>
+                <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.65 }}>
+                  Our AI agent is dialing <strong style={{ color: 'var(--text)' }}>{phone}</strong>.<br />
+                  Pick up to experience the demo.
+                </p>
+                <button className="lp-btn-ghost" style={{ marginTop: 28, fontSize: 13 }}
+                  onClick={() => { setSubmitted(false); setCalling(false); setName(''); setPhone(''); setUseCase('') }}>
+                  Try again
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <p style={{ fontSize: 15, color: 'var(--text2)', lineHeight: 1.65, marginBottom: 36 }}>
+                  Receive a live call from our AI agent and discover how it handles real conversations.
+                </p>
+
+                <div style={{ marginBottom: 28 }}>
+                  <label style={labelStyle}>Use Case</label>
+                  <select value={useCase} onChange={e => setUseCase(e.target.value)}
+                    style={{ ...inputStyle, cursor: 'pointer', appearance: 'none' }}
+                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
+                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
+                  >
+                    <option value="" disabled style={{ background: '#111' }}>Select your use case</option>
+                    {useCaseOptions.map(u => <option key={u} value={u} style={{ background: '#111' }}>{u}</option>)}
+                  </select>
+                </div>
+
+                <div style={{ marginBottom: 28 }}>
+                  <label style={labelStyle}>Name</label>
+                  <input type="text" placeholder="Your name" value={name}
+                    onChange={e => setName(e.target.value)}
+                    style={inputStyle}
+                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
+                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
+                  />
+                </div>
+
+                <div style={{ marginBottom: 40 }}>
+                  <label style={labelStyle}>Phone Number</label>
+                  <input type="tel" placeholder="+1 555 123 4567" value={phone}
+                    onChange={e => setPhone(e.target.value)}
+                    style={inputStyle}
+                    onFocus={e => (e.currentTarget.style.borderColor = '#555')}
+                    onBlur={e => (e.currentTarget.style.borderColor = 'var(--borderl)')}
+                  />
+                </div>
+
+                <button type="submit" className="lp-btn-primary" style={{
+                  padding: '14px 32px', fontSize: 14,
+                  opacity: (!useCase || !name || !phone) ? 0.45 : 1,
+                  cursor: (!useCase || !name || !phone) ? 'not-allowed' : 'pointer',
+                }}>
+                  {calling ? 'Connecting…' : 'Get a call'}
+                </button>
+                <div style={{ marginTop: 14, fontSize: 12, color: 'var(--text3)' }}>
+                  This call uses our AI voice technology. Standard call rates may apply.
+                </div>
+              </form>
             )}
-          </AnimatePresence>
-
-          {/* Rate Limit Note */}
-          <p className="text-xs text-text-muted mt-6 text-center">
-            1 demo call per hour &middot; No account required
-          </p>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-          }}
-          className="flex flex-wrap items-center justify-center gap-8 md:gap-12 mt-10"
-        >
-          {[
-            { value: '< 800ms', label: 'Response Latency' },
-            { value: '30+', label: 'Languages' },
-            { value: '99.9%', label: 'Uptime' },
-          ].map((stat) => (
-            <motion.div
-              key={stat.label}
-              variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
-              className="text-center"
-            >
-              <GradientText className="text-2xl md:text-3xl font-bold">
-                {stat.value}
-              </GradientText>
-              <p className="text-sm text-text-secondary mt-1">{stat.label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+          </div>
+        </div>
       </div>
-    </SectionWrapper>
+    </section>
   )
 }

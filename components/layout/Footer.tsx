@@ -1,139 +1,74 @@
 'use client'
 
-import { Twitter, Linkedin, Youtube } from 'lucide-react'
-import { FOOTER_LINKS } from '@/lib/constants'
-
-function AtomLogo() {
-  return (
-    <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="flex-shrink-0"
-      aria-hidden="true"
-    >
-      <circle cx="16" cy="16" r="3" fill="white" />
-      <ellipse
-        cx="16"
-        cy="16"
-        rx="12"
-        ry="5"
-        stroke="white"
-        strokeWidth="1.5"
-        fill="none"
-        transform="rotate(0 16 16)"
-      />
-      <ellipse
-        cx="16"
-        cy="16"
-        rx="12"
-        ry="5"
-        stroke="white"
-        strokeWidth="1.5"
-        fill="none"
-        transform="rotate(60 16 16)"
-      />
-      <ellipse
-        cx="16"
-        cy="16"
-        rx="12"
-        ry="5"
-        stroke="white"
-        strokeWidth="1.5"
-        fill="none"
-        transform="rotate(120 16 16)"
-      />
-    </svg>
-  )
-}
+const cols = [
+  { head: 'Product', links: ['Features', 'How It Works', 'Integrations', 'Pricing', 'Demo', 'Roadmap'] },
+  { head: 'Use Cases', links: ['Real Estate', 'Healthcare', 'E-Commerce', 'Financial Services', 'Automotive', 'Home Services'] },
+  { head: 'Resources', links: ['Documentation', 'Help Center', 'Blog', 'Webinars', 'API Reference', 'Status'] },
+  { head: 'Company', links: ['About', 'Careers', 'Contact', 'Press Kit', 'Privacy Policy', 'Terms of Service'] },
+]
 
 export function Footer() {
   return (
-    <footer className="border-t border-border-subtle py-16 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        {/* Top Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-3 mb-4">
-              <AtomLogo />
-              <div className="flex flex-col">
-                <span className="text-text-primary font-extrabold tracking-[-0.02em] text-sm">
-                  EMPOWER AI 365
-                </span>
-                <span className="text-[10px] tracking-widest text-text-secondary">
-                  EMPOWER THE PEOPLE
-                </span>
+    <footer style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)', padding: '72px 0 40px' }}>
+      <div className="lp-inner">
+        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr', gap: 48, marginBottom: 64 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
+              <div style={{
+                width: 28, height: 28, background: 'white', borderRadius: 6,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+              }}>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <rect x="1" y="5" width="2" height="6" rx="1" fill="black"/>
+                  <rect x="5" y="2" width="2" height="12" rx="1" fill="black"/>
+                  <rect x="9" y="4" width="2" height="8" rx="1" fill="black"/>
+                  <rect x="13" y="6" width="2" height="4" rx="1" fill="black"/>
+                </svg>
               </div>
-            </a>
-            <p className="text-sm text-text-secondary max-w-xs mb-6 leading-relaxed">
-              Deploy white-labeled AI voice agents that handle calls, book appointments, 
-              qualify leads, and run outbound campaigns — 24/7.
+              <span style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 14, letterSpacing: '-0.02em' }}>Empower AI 365</span>
+            </div>
+            <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.65, maxWidth: 260, marginBottom: 24 }}>
+              Intelligent voice agents for every business. Available 24/7. Fluent in 30+ languages.
             </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="#"
-                className="text-text-secondary hover:text-accent-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter size={18} />
-              </a>
-              <a
-                href="#"
-                className="text-text-secondary hover:text-accent-primary transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={18} />
-              </a>
-              <a
-                href="#"
-                className="text-text-secondary hover:text-accent-primary transition-colors"
-                aria-label="YouTube"
-              >
-                <Youtube size={18} />
-              </a>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <input placeholder="Your email" style={{
+                flex: 1, padding: '9px 14px', borderRadius: 8, fontSize: 13,
+                background: 'var(--surface)', border: '1px solid var(--border)',
+                color: 'var(--text)', outline: 'none', fontFamily: 'var(--fb)', minWidth: 0,
+              }} />
+              <button className="lp-btn-primary" style={{ padding: '9px 16px', fontSize: 13, flexShrink: 0 }}>Subscribe</button>
             </div>
           </div>
 
-          {/* Link Columns */}
-          {Object.entries(FOOTER_LINKS).map(([category, links]) => (
-            <div key={category}>
-              <h3 className="text-sm font-semibold text-text-primary mb-4">
-                {category}
-              </h3>
-              <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-text-secondary hover:text-text-primary transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
+          {cols.map(col => (
+            <div key={col.head}>
+              <div style={{
+                fontSize: 12, fontWeight: 600, color: 'var(--text3)',
+                letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16,
+              }}>{col.head}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {col.links.map(l => (
+                  <a key={l} href="#" style={{ fontSize: 14, color: 'var(--text2)', transition: 'color 0.2s' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = 'var(--text)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = 'var(--text2)')}
+                  >{l}</a>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
 
-        {/* Bottom Strip */}
-        <div className="border-t border-border-subtle mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-text-muted">
-            &copy; 2025 Empower AI 365. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            <a
-              href="#"
-              className="text-xs text-text-muted hover:text-text-secondary transition-colors"
-            >
-              Cookie Preferences
-            </a>
-            <span className="text-xs text-text-muted">
-              Powered with <span className="text-accent-danger">&hearts;</span> by Techvera Global
-            </span>
+        <div style={{ height: 1, background: 'var(--border)', marginBottom: 28 }} />
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <span style={{ fontSize: 13, color: 'var(--text3)' }}>© 2025 Empower AI 365. All rights reserved.</span>
+          <div style={{ display: 'flex', gap: 24 }}>
+            {['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'DPA'].map(l => (
+              <a key={l} href="#" style={{ fontSize: 13, color: 'var(--text3)', transition: 'color 0.2s' }}
+                onMouseEnter={e => (e.currentTarget.style.color = 'var(--text2)')}
+                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text3)')}
+              >{l}</a>
+            ))}
           </div>
         </div>
       </div>

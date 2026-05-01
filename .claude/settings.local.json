@@ -1,7 +1,13 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(pnpm build *)",
+      "WebSearch",
+      "WebFetch(domain:lobehub.com)",
+      "Bash(node -e \"const si = require\\('simple-icons'\\); const keys = Object.keys\\(si\\); ['salesforce','outlook','twilio','telnyx','slack','microsoft'].forEach\\(term => { const matches = keys.filter\\(k => k.toLowerCase\\(\\).includes\\(term\\)\\); console.log\\(term+':', matches.slice\\(0,3\\).join\\(', '\\)\\); }\\)\")",
+      "Bash(node -e ' *)"
     ]
   }
 }

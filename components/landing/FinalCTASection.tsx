@@ -1,110 +1,41 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { SectionWrapper } from '@/components/shared/SectionWrapper'
-
-function SmallOrb() {
-  return (
-    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] opacity-60">
-      {/* Core sphere */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80px] h-[80px] rounded-full animate-pulse"
-        style={{
-          background: 'radial-gradient(circle, rgba(91,95,239,0.8) 0%, rgba(0,217,165,0.3) 60%, transparent 100%)',
-          boxShadow: '0 0 60px rgba(91,95,239,0.4)',
-        }}
-      />
-      
-      {/* Ring */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140px] h-[140px] rounded-full border border-[rgba(91,95,239,0.2)] animate-spin-slow"
-      />
-      
-      {/* Outer ring */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] h-[180px] rounded-full border border-dashed border-[rgba(0,217,165,0.15)] animate-spin-slow-reverse"
-      />
-    </div>
-  )
-}
-
 export function FinalCTASection() {
   return (
-    <SectionWrapper className="py-32 px-6 text-center relative overflow-hidden">
-      {/* Background gradient */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 80% 60% at 50% 50%, rgba(91,95,239,0.12) 0%, transparent 100%)',
-        }}
-      />
+    <section style={{ padding: '120px 0', background: 'var(--bg2)' }}>
+      <div className="lp-inner" style={{ textAlign: 'center' }}>
+        <div className="reveal" style={{
+          maxWidth: 640, margin: '0 auto',
+          padding: '80px 60px',
+          background: 'var(--surface)',
+          border: '1px solid rgba(45,212,191,0.2)',
+          borderRadius: 28,
+          boxShadow: '0 0 60px rgba(45,212,191,0.06)',
+          position: 'relative', overflow: 'hidden',
+        }}>
+          <div style={{
+            position: 'absolute', top: '-60px', left: '50%', transform: 'translateX(-50%)',
+            width: 300, height: 300, borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(45,212,191,0.08) 0%, rgba(167,139,250,0.04) 50%, transparent 70%)',
+            pointerEvents: 'none',
+          }} />
 
-      {/* Top gradient line */}
-      <div 
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{
-          background: 'linear-gradient(to right, transparent, var(--accent-primary), var(--accent-secondary), transparent)',
-        }}
-      />
-
-      {/* Background orb */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <SmallOrb />
+          <h2 style={{
+            fontFamily: 'var(--fh)', fontSize: 'clamp(30px, 4vw, 48px)',
+            fontWeight: 800, letterSpacing: '-0.035em', marginBottom: 16, lineHeight: 1.1,
+          }}>Start building your<br />voice AI operation</h2>
+          <p style={{ fontSize: 16, color: 'var(--text2)', marginBottom: 40, lineHeight: 1.65 }}>
+            14-day free trial. No credit card required.<br />
+            Our team handles onboarding — you're live in 24 hours.
+          </p>
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button className="lp-btn-primary" style={{ padding: '15px 36px', fontSize: 15, boxShadow: '0 0 50px rgba(255,255,255,0.15)' }}>
+              Start Free Trial
+            </button>
+            <button className="lp-btn-ghost" style={{ padding: '15px 36px', fontSize: 15 }}>
+              Book a Demo
+            </button>
+          </div>
+        </div>
       </div>
-
-      <div className="relative z-10 max-w-3xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-[clamp(2rem,5vw,4rem)] font-black text-text-primary leading-tight mb-4"
-        >
-          Your AI Agent Is Ready.{' '}
-          <span className="block sm:inline">Are You?</span>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-text-secondary text-lg mb-10"
-        >
-          Join businesses saving thousands monthly with AI voice agents.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a
-            href="#pricing"
-            className="px-10 py-4 text-base font-bold text-white rounded-full bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] hover:opacity-90 hover:shadow-[0_0_40px_rgba(91,95,239,0.35)] transition-all duration-200"
-          >
-            Start Free Trial
-          </a>
-          <a
-            href="#"
-            className="px-10 py-4 text-base font-semibold text-text-primary rounded-full border-2 border-border-accent hover:border-accent-primary hover:bg-[rgba(91,95,239,0.08)] hover:shadow-[0_0_40px_rgba(91,95,239,0.35)] transition-all duration-200"
-          >
-            Talk to Sales
-          </a>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-xs text-text-muted mt-6 tracking-wide"
-        >
-          No credit card required &middot; Setup in under 5 minutes &middot; Cancel anytime
-        </motion.p>
-      </div>
-    </SectionWrapper>
+    </section>
   )
 }

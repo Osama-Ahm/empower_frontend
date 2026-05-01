@@ -4,27 +4,31 @@ import { HeroSection } from '@/components/landing/HeroSection'
 import { DemoAgentSection } from '@/components/landing/DemoAgentSection'
 import { FeaturesGrid } from '@/components/landing/FeaturesGrid'
 import { HowItWorks } from '@/components/landing/HowItWorks'
-import { PricingSection } from '@/components/landing/PricingSection'
-import { ROICalculator } from '@/components/landing/ROICalculator'
-import { AddOnsStrip } from '@/components/landing/AddOnsStrip'
 import { UseCasesSection } from '@/components/landing/UseCasesSection'
+import { PricingSection } from '@/components/landing/PricingSection'
+import { TrustBar } from '@/components/landing/TrustBar'
 import { TestimonialsSection } from '@/components/landing/TestimonialsSection'
+import { SecuritySection } from '@/components/landing/SecuritySection'
 import { FinalCTASection } from '@/components/landing/FinalCTASection'
+import { RevealObserver } from '@/components/landing/RevealObserver'
+import { IntegrationsShowcase } from '@/components/landing/IntegrationsShowcase'
 
 export default function Home() {
   return (
     <>
+      <RevealObserver />
       <Navbar />
       <main>
         <HeroSection />
+        <IntegrationsShowcase />
         <DemoAgentSection />
         <FeaturesGrid />
         <HowItWorks />
-        <PricingSection />
-        <ROICalculator />
-        <AddOnsStrip />
         <UseCasesSection />
+        <PricingSection />
+        <TrustBar />
         <TestimonialsSection />
+        <SecuritySection />
         <FinalCTASection />
       </main>
       <Footer />

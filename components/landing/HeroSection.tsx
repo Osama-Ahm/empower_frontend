@@ -1,170 +1,239 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion } from 'framer-motion'
-import { useParticleCanvas } from '@/hooks/useParticleCanvas'
-import { TRUST_COMPANIES } from '@/lib/constants'
+import { useRef, useEffect } from 'react'
 
-function HeroOrb() {
+function WaveCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')!
+    let animId: number
+    let frame = 0
+
+    const setSize = () => {
+      const dpr = Math.min(window.devicePixelRatio, 2)
+      canvas.width = canvas.offsetWidth * dpr
+      canvas.height = canvas.offsetHeight * dpr
+    }
+    setSize()
+    window.addEventListener('resize', setSize)
+
+    const waves = [
+      { a: 72,  f: 0.0070, s: 0.50, ph: 0.0,  op: 0.72, lw: 2.0, bl: 28 },
+      { a: 44,  f: 0.0110, s: 0.75, ph: 2.1,  op: 0.42, lw: 1.5, bl: 16 },
+      { a: 105, f: 0.0042, s: 0.30, ph: 4.3,  op: 0.18, lw: 3.0, bl: 50 },
+      { a: 34,  f: 0.0165, s: 1.05, ph: 1.0,  op: 0.52, lw: 1.0, bl: 10 },
+      { a: 88,  f: 0.0058, s: 0.38, ph: 5.5,  op: 0.10, lw: 4.0, bl: 65 },
+      { a: 22,  f: 0.0230, s: 1.40, ph: 3.3,  op: 0.30, lw: 1.0, bl: 7  },
+    ]
+
+    const draw = () => {
+      const dpr = Math.min(window.devicePixelRatio, 2)
+      const W = canvas.width / dpr
+      const H = canvas.height / dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, W, H)
+
+      const t = frame * 0.016
+      const cy = H * 0.5
+
+      waves.forEach(w => {
+        ctx.save()
+        ctx.beginPath()
+        ctx.strokeStyle = `rgba(255,255,255,${w.op})`
+        ctx.lineWidth = w.lw
+        ctx.shadowBlur = w.bl
+        ctx.shadowColor = `rgba(255,255,255,${w.op * 0.75})`
+
+        for (let x = 0; x <= W; x += 1.5) {
+          const env = Math.pow(Math.sin(Math.PI * x / W), 0.6)
+          const y = cy + w.a * env
+            * Math.sin(x * w.f + t * w.s + w.ph)
+            * (0.65 + 0.35 * Math.sin(x * w.f * 0.38 + t * w.s * 0.55 + w.ph * 0.8))
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)
+        }
+        ctx.stroke()
+        ctx.restore()
+      })
+
+      frame++
+      animId = requestAnimationFrame(draw)
+    }
+
+    draw()
+    return () => {
+      cancelAnimationFrame(animId)
+      window.removeEventListener('resize', setSize)
+    }
+  }, [])
+
   return (
-    <div className="relative w-[300px] h-[300px] md:w-[480px] md:h-[480px]">
-      {/* Core sphere */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] md:w-[200px] md:h-[200px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(91,95,239,0.9) 0%, rgba(0,217,165,0.4) 60%, transparent 100%)',
-          boxShadow: '0 0 80px rgba(91,95,239,0.6)',
-        }}
-      />
-      
-      {/* Ring 1 */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[170px] h-[170px] md:w-[280px] md:h-[280px] rounded-full border-[1.5px] border-[rgba(91,95,239,0.3)] animate-spin-slow"
-      />
-      
-      {/* Ring 2 */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[220px] h-[220px] md:w-[360px] md:h-[360px] rounded-full border border-[rgba(0,217,165,0.2)] animate-spin-slow-reverse"
-      />
-      
-      {/* Ring 3 */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[270px] h-[270px] md:w-[440px] md:h-[440px] rounded-full border border-dashed border-[rgba(91,95,239,0.12)] animate-spin-slower"
-      />
-      
-      {/* Pulse waves */}
-      {[0, 1, 2, 3].map((i) => (
-        <div
-          key={i}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120px] h-[120px] md:w-[200px] md:h-[200px] rounded-full border border-[rgba(91,95,239,0.4)] animate-pulse-ring"
-          style={{
-            animationDelay: `${i * 0.5}s`,
-          }}
-        />
-      ))}
-    </div>
+    <canvas ref={canvasRef} style={{
+      position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.85,
+    }} />
   )
 }
 
-function TrustMarquee() {
+function ParticleCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')!
+    let animId: number
+
+    const setSize = () => {
+      canvas.width = canvas.offsetWidth
+      canvas.height = canvas.offsetHeight
+    }
+    setSize()
+    window.addEventListener('resize', setSize)
+
+    const particles = Array.from({ length: 55 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.3,
+      op: Math.random() * 0.18 + 0.04,
+      dx: (Math.random() - 0.5) * 0.22,
+      dy: -(Math.random() * 0.3 + 0.08),
+      pulse: Math.random() * Math.PI * 2,
+    }))
+
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      particles.forEach(p => {
+        p.x += p.dx
+        p.y += p.dy
+        p.pulse += 0.018
+        if (p.y < -4) { p.y = canvas.height + 4; p.x = Math.random() * canvas.width }
+        if (p.x < -4) p.x = canvas.width + 4
+        if (p.x > canvas.width + 4) p.x = -4
+        const opacity = p.op * (0.7 + 0.3 * Math.sin(p.pulse))
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.fillStyle = `rgba(255,255,255,${opacity})`
+        ctx.fill()
+      })
+      animId = requestAnimationFrame(draw)
+    }
+    draw()
+    return () => {
+      cancelAnimationFrame(animId)
+      window.removeEventListener('resize', setSize)
+    }
+  }, [])
+
   return (
-    <div className="relative overflow-hidden w-full max-w-2xl mx-auto">
-      <div className="flex animate-marquee">
-        {[...TRUST_COMPANIES, ...TRUST_COMPANIES].map((company, i) => (
-          <span
-            key={i}
-            className="mx-6 text-sm font-semibold text-white/30 whitespace-nowrap"
-          >
-            {company}
-          </span>
-        ))}
-      </div>
-    </div>
+    <canvas ref={canvasRef} style={{
+      position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none',
+    }} />
   )
 }
+
+const trustItems = ['99.9% uptime SLA', '30+ languages', 'Enterprise security', 'GDPR compliant']
 
 export function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  useParticleCanvas(canvasRef)
-
   return (
-    <section className="relative min-h-screen overflow-hidden">
-      {/* Particle Background */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full z-0"
-        aria-hidden="true"
-      />
+    <section id="hero" style={{
+      position: 'relative', height: '100vh', minHeight: 720,
+      display: 'flex', flexDirection: 'column',
+      alignItems: 'center', justifyContent: 'center',
+      overflow: 'hidden', background: 'var(--bg)',
+    }}>
+      <ParticleCanvas />
+      <WaveCanvas />
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 pt-20 pb-12">
-        {/* Orb - Desktop positioned right, Mobile centered below */}
-        <div className="hidden md:block absolute right-[8%] top-1/2 -translate-y-1/2">
-          <HeroOrb />
+      {/* turquoise ambient orb */}
+      <div style={{
+        position: 'absolute', top: '30%', left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 700, height: 700, borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(45,212,191,0.055) 0%, rgba(167,139,250,0.03) 45%, transparent 65%)',
+        animation: 'ambientShift 10s ease-in-out infinite',
+        pointerEvents: 'none', zIndex: 0,
+      }} />
+
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none',
+        background: 'linear-gradient(to bottom, var(--bg) 0%, transparent 22%, transparent 58%, var(--bg) 100%)',
+      }} />
+
+      <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: 880, padding: '0 40px' }}>
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8,
+          border: '1px solid var(--borderl)', borderRadius: 100,
+          padding: '6px 16px', marginBottom: 40,
+          fontSize: 12, color: 'var(--text2)',
+          background: 'rgba(255,255,255,0.04)',
+          animation: 'fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s both',
+        }}>
+          <span style={{
+            width: 6, height: 6, borderRadius: '50%', background: 'var(--lp-accent)',
+            display: 'inline-block', boxShadow: '0 0 8px var(--lp-accent)',
+            animation: 'subtlePulse 2.5s ease-in-out infinite',
+          }} />
+          5,000+ calls handled daily · 99.9% uptime
         </div>
 
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-          {/* Eyebrow Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-accent bg-[rgba(91,95,239,0.08)] mb-8"
-          >
-            <span className="w-2 h-2 rounded-full bg-accent-secondary animate-pulse" />
-            <span className="text-xs tracking-[0.05em] text-text-secondary">
-              Powered by Retell AI &middot; ElevenLabs Voices
-            </span>
-          </motion.div>
+        <h1 style={{
+          fontFamily: 'var(--fh)', fontWeight: 800,
+          fontSize: 'clamp(46px, 7.5vw, 92px)',
+          lineHeight: 1.04, letterSpacing: '-0.042em',
+          marginBottom: 28, color: 'var(--text)',
+          animation: 'fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.25s both',
+        }}>
+          Turn Any Business Into<br />
+          <span style={{ color: 'rgba(255,255,255,0.4)' }}>an AI Voice Company</span>
+        </h1>
 
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
-            className="text-[clamp(2.5rem,6vw,5rem)] font-black leading-[1.05] tracking-[-0.03em]"
-          >
-            <span className="text-text-primary">Your AI Voice Agent.</span>
-            <br />
-            <span 
-              className="bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] bg-clip-text text-transparent"
-              style={{ textShadow: '0 0 40px rgba(91,95,239,0.3)' }}
-            >
-              Always On.
-            </span>
-          </motion.h1>
+        <p style={{
+          fontSize: 'clamp(15px, 1.8vw, 19px)', color: 'var(--text2)',
+          maxWidth: 540, margin: '0 auto 44px', lineHeight: 1.7, fontWeight: 400,
+          animation: 'fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.4s both',
+        }}>
+          Deploy intelligent voice agents under your own brand — available 24/7,
+          fluent in 30+ languages, with zero technical overhead.
+        </p>
 
-          {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.2 }}
-            className="mt-6 text-lg leading-[1.65] text-text-secondary max-w-[560px]"
-          >
-            Deploy AI voice agents that handle every inbound call, qualify leads, book 
-            appointments, and run outbound campaigns — 24/7, in 30+ languages. Under your brand.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center gap-4 mt-8"
-          >
-            <a
-              href="#pricing"
-              className="relative px-8 py-3.5 text-base font-bold text-white rounded-full bg-[linear-gradient(135deg,#5B5FEF_0%,#00D9A5_100%)] hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(91,95,239,0.35)] transition-all duration-200 overflow-hidden group"
-            >
-              <span className="relative z-10">Start Free Trial</span>
-              <span className="absolute inset-0 bg-[linear-gradient(30deg,transparent_30%,rgba(255,255,255,0.3)_50%,transparent_70%)] translate-x-[-100%] group-hover:animate-shimmer" />
-            </a>
-            <a
-              href="#demo"
-              className="px-8 py-3.5 text-base font-semibold text-text-primary rounded-full border-2 border-border-accent hover:border-accent-primary hover:bg-[rgba(91,95,239,0.08)] hover:shadow-[0_0_40px_rgba(91,95,239,0.35)] transition-all duration-200"
-            >
-              Book a Demo
-            </a>
-          </motion.div>
-
-          {/* Mobile Orb */}
-          <div className="md:hidden mt-12 scale-[0.6] origin-center">
-            <HeroOrb />
-          </div>
-
-          {/* Trust Strip */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-12 w-full"
-          >
-            <p className="text-xs text-text-muted mb-4">
-              Trusted by agencies across 12+ industries
-            </p>
-            <TrustMarquee />
-          </motion.div>
+        <div style={{
+          display: 'flex', gap: 12, justifyContent: 'center', marginBottom: 64, flexWrap: 'wrap',
+          animation: 'fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.55s both',
+        }}>
+          <button className="lp-btn-primary" style={{
+            padding: '15px 34px', fontSize: 15,
+            boxShadow: '0 0 40px rgba(45,212,191,0.25), 0 0 20px rgba(255,255,255,0.1)',
+          }}>Start Free Trial</button>
+          <button className="lp-btn-ghost" style={{ padding: '15px 34px', fontSize: 15 }}>
+            Book a Demo →
+          </button>
         </div>
+
+        <div style={{
+          display: 'flex', gap: 28, justifyContent: 'center', flexWrap: 'wrap',
+          animation: 'fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.7s both',
+        }}>
+          {trustItems.map(t => (
+            <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--text3)', fontSize: 13 }}>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 6L5 9L10 3" stroke="var(--lp-accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              {t}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{
+        position: 'absolute', bottom: 36, left: '50%', transform: 'translateX(-50%)',
+        zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+        color: 'var(--text3)', fontSize: 10, letterSpacing: '0.12em',
+        animation: 'fadeIn 1.2s ease 1.1s both',
+      }}>
+        <span>SCROLL</span>
+        <div style={{ width: 1, height: 36, background: 'linear-gradient(to bottom, var(--text3), transparent)' }} />
       </div>
     </section>
   )
