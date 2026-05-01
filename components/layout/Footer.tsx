@@ -13,19 +13,8 @@ export function Footer() {
       <div className="lp-inner">
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr', gap: 48, marginBottom: 64 }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-              <div style={{
-                width: 28, height: 28, background: 'white', borderRadius: 6,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-              }}>
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                  <rect x="1" y="5" width="2" height="6" rx="1" fill="black"/>
-                  <rect x="5" y="2" width="2" height="12" rx="1" fill="black"/>
-                  <rect x="9" y="4" width="2" height="8" rx="1" fill="black"/>
-                  <rect x="13" y="6" width="2" height="4" rx="1" fill="black"/>
-                </svg>
-              </div>
-              <span style={{ fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 14, letterSpacing: '-0.02em' }}>Empower AI 365</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+              <img src="/logo.svg" alt="Empower AI 365" style={{ height: 36, width: 'auto' }} />
             </div>
             <p style={{ fontSize: 14, color: 'var(--text2)', lineHeight: 1.65, maxWidth: 260, marginBottom: 24 }}>
               Intelligent voice agents for every business. Available 24/7. Fluent in 30+ languages.

@@ -30,22 +30,8 @@ export function Navbar() {
       backdropFilter: scrolled ? 'blur(24px)' : 'none',
       transition: 'background 0.35s, border-color 0.35s, backdrop-filter 0.35s',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
-        <div style={{
-          width: 30, height: 30, background: 'white', borderRadius: 7,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-        }}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <rect x="1" y="5" width="2" height="6" rx="1" fill="black"/>
-            <rect x="5" y="2" width="2" height="12" rx="1" fill="black"/>
-            <rect x="9" y="4" width="2" height="8" rx="1" fill="black"/>
-            <rect x="13" y="6" width="2" height="4" rx="1" fill="black"/>
-          </svg>
-        </div>
-        <span style={{
-          fontFamily: 'var(--fh)', fontWeight: 700, fontSize: 15,
-          letterSpacing: '-0.025em', color: 'var(--text)',
-        }}>Empower AI 365</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}>
+        <img src="/logo.svg" alt="Empower AI 365" style={{ height: 40, width: 'auto' }} />
       </div>
 
       <div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>

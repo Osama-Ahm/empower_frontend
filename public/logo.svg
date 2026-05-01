@@ -1,0 +1,36 @@
+<svg viewBox="0 0 1280 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <!-- Background -->
+  <rect width="1280" height="360" fill="#1a1a1a"/>
+  
+  <!-- Atom Icon -->
+  <g transform="translate(80, 180)">
+    <!-- Outer circle -->
+    <circle cx="0" cy="0" r="80" fill="none" stroke="white" stroke-width="4"/>
+    
+    <!-- Center dot -->
+    <circle cx="0" cy="0" r="6" fill="white"/>
+    
+    <!-- Orbital rings -->
+    <ellipse cx="0" cy="0" rx="60" ry="35" fill="none" stroke="white" stroke-width="4" transform="rotate(0)"/>
+    <ellipse cx="0" cy="0" rx="60" ry="35" fill="none" stroke="white" stroke-width="4" transform="rotate(60)"/>
+    <ellipse cx="0" cy="0" rx="60" ry="35" fill="none" stroke="white" stroke-width="4" transform="rotate(120)"/>
+    
+    <!-- Electron nodes -->
+    <circle cx="60" cy="0" r="7" fill="white"/>
+    <circle cx="-30" cy="52" r="7" fill="white"/>
+    <circle cx="-30" cy="-52" r="7" fill="white"/>
+  </g>
+  
+  <!-- Divider line -->
+  <line x1="410" y1="40" x2="410" y2="320" stroke="white" stroke-width="3"/>
+  
+  <!-- Text -->
+  <text x="480" y="160" font-family="Arial, sans-serif" font-size="96" font-weight="bold" fill="white" letter-spacing="8">
+    EMPOWER AI 365
+  </text>
+  
+  <!-- Tagline -->
+  <text x="480" y="230" font-family="Arial, sans-serif" font-size="32" fill="white" letter-spacing="6" font-weight="300">
+    EMPOWER THE PEOPLE
+  </text>
+</svg>
