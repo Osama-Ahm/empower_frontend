@@ -41,10 +41,12 @@ export default async function v0NextConfig(phase, { defaultConfig }) {
     fetches: { fullUrl: true, hmrRefreshes: true },
     browserToTerminal: true,
   },
-  turbopack: {
-    ...userConfig.turbopack,
-    root: __v0_turbopack_root,
-  },
+  ...(process.platform === 'win32' ? {} : {
+    turbopack: {
+      ...userConfig.turbopack,
+      root: __v0_turbopack_root,
+    },
+  }),
   experimental: {
     ...userConfig.experimental,
     transitionIndicator: true,

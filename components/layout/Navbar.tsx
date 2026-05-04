@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
 const links = [
   { label: 'Features', href: '#features' },
@@ -41,7 +42,7 @@ export function Navbar() {
       </div>
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-        <button className="lp-btn-ghost" style={{ padding: '8px 20px', fontSize: 13 }}>Sign in</button>
+        <Link href="/login" className="lp-btn-ghost" style={{ padding: '8px 20px', fontSize: 13 }}>Sign in</Link>
         <button className="lp-btn-primary" style={{ padding: '8px 20px', fontSize: 13 }}>Start Free Trial</button>
       </div>
     </nav>

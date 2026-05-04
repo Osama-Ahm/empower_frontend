@@ -13,8 +13,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
-    // Mock: always succeeds, redirects to admin
-    setTimeout(() => router.push('/admin'), 1000)
+    setTimeout(() => router.push('/app'), 1000)
   }
 
   return (
@@ -26,10 +25,10 @@ export default function LoginPage() {
         </div>
         <form onSubmit={handleSubmit} className="glass-card p-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-text-secondary mb-2">Email</label>
+            <label className="block text-sm font-medium text-text-secondary mb-2">Username</label>
             <input
-              type="email"
-              defaultValue="osama@techvera.global"
+              type="text"
+              placeholder="Enter your username"
               className="w-full px-4 py-2.5 rounded-lg bg-bg-surface border border-border-subtle text-text-primary focus:outline-none focus:border-accent-primary text-sm"
               required
             />
@@ -39,7 +38,7 @@ export default function LoginPage() {
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
-                defaultValue="••••••••"
+                placeholder="Enter your password"
                 className="w-full px-4 py-2.5 pr-10 rounded-lg bg-bg-surface border border-border-subtle text-text-primary focus:outline-none focus:border-accent-primary text-sm"
                 required
               />
@@ -61,6 +60,30 @@ export default function LoginPage() {
           >
             {loading ? 'Signing in…' : 'Sign In'}
           </button>
+
+          <div className="relative flex items-center gap-3 py-1">
+            <div className="flex-1 h-px bg-border-subtle" />
+            <span className="text-xs text-text-muted">Quick Access</span>
+            <div className="flex-1 h-px bg-border-subtle" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => router.push('/app')}
+              className="py-2.5 rounded-lg border border-border-subtle text-sm font-semibold text-text-secondary hover:border-accent-primary hover:text-white hover:bg-accent-primary/10 transition-all"
+            >
+              User
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push('/admin')}
+              className="py-2.5 rounded-lg border border-border-subtle text-sm font-semibold text-text-secondary hover:border-accent-secondary hover:text-white hover:bg-accent-secondary/10 transition-all"
+            >
+              Admin
+            </button>
+          </div>
+
           <p className="text-center text-sm text-text-secondary">
             No account? <Link href="/signup" className="text-accent-primary hover:underline">Start free trial</Link>
           </p>
